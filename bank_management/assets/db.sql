@@ -11,8 +11,11 @@ CREATE TABLE users (
   balance DECIMAL(10,2) DEFAULT 0,
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
-ALTER TABLE users ADD COLUMN account_number VARCHAR(30) UNIQUE;
-ALTER TABLE users ADD COLUMN location VARCHAR(100) DEFAULT NULL AFTER account_number;
+ALTER TABLE users
+ADD location VARCHAR(150) AFTER account_number;
+ALTER TABLE users
+ADD account_number VARCHAR(30) UNIQUE AFTER id;
+
 
 -- 🧾 REQUESTS TABLE
 CREATE TABLE requests (
@@ -37,3 +40,6 @@ CREATE TABLE transactions (
   FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 );
 ALTER TABLE transactions ADD COLUMN date TIMESTAMP DEFAULT CURRENT_TIMESTAMP;
+
+
+-- admin password is admin123
